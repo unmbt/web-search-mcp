@@ -1,0 +1,176 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "unmbt/web-search-mcp"
+
+import {
+  "moonbitlang/core/async/io",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "unmbt/ciallo-log",
+  "unmbt/ciallo-mcp",
+  "unmbt/ciallo-mcp/protocol",
+  "unmbt/ciallo-mcp/stdio",
+  "unmbt/ciallo/core",
+  "unmbt/ciallo/runtime",
+}
+
+// Values
+pub fn build_mcp_server(SearchParams, config? : ServerConfig) -> @ciallo-mcp.McpServer
+
+pub fn create_env_params(registry? : ProviderRegistry, env_vars? : Map[String, String]) -> SearchParams
+
+pub fn create_http_app(config? : ServerConfig) -> @core.App raise @core.AppBuildError
+
+pub async fn deepseek_fetch(String, SearchParams, ctx? : SearchContext) -> WebSearchResult raise SearchError
+
+pub let default_host : String
+
+pub async fn default_http_post(String, Map[String, String], @json.Json, Int32) -> HttpResponse raise SearchError
+
+pub let default_path : String
+
+pub let default_port : Int32
+
+pub let default_timeout_ms : Int32
+
+pub fn is_provider_available(&SearchProvider, SearchParams) -> Bool
+
+pub fn parameter_env_names(String) -> Array[String]
+
+pub fn search_tool_input_schema() -> @json.Json
+
+pub async fn serve_http(host? : String, port? : Int32, config? : ServerConfig, on_listen? : (Int32) -> Unit) -> Unit
+
+pub async fn serve_io(&@io.BinaryReader, &@io.BinaryWriter, params? : SearchParams, config? : ServerConfig, options? : @stdio.StdioServerOptions, env? : @runtime.Env, env_vars? : Map[String, String]) -> Unit
+
+pub async fn serve_stdio(params? : SearchParams, config? : ServerConfig, options? : @stdio.StdioServerOptions, env? : @runtime.Env) -> Unit
+
+pub let server_name : String
+
+pub let server_version : String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SearchError {
+  MissingParam(String)
+  ToolNotFound(String)
+  DuplicateProvider(String)
+  ApiError(provider~ : String, status~ : Int32, body~ : String)
+  ParseError(provider~ : String, detail~ : String)
+  NetworkError(provider~ : String, detail~ : String)
+}
+pub impl Show for SearchError
+
+// Types and methods
+pub struct AliyuncsProvider {
+}
+pub fn AliyuncsProvider::AliyuncsProvider() -> Self
+pub impl SearchProvider for AliyuncsProvider
+
+pub struct DeepseekProvider {
+}
+pub fn DeepseekProvider::DeepseekProvider() -> Self
+pub impl SearchProvider for DeepseekProvider
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HttpResponse {
+  status : Int32
+  body : String
+}
+pub fn HttpResponse::HttpResponse(status~ : Int32, body~ : String) -> Self
+
+pub struct KimiProvider {
+}
+pub fn KimiProvider::KimiProvider() -> Self
+pub impl SearchProvider for KimiProvider
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParamDef {
+  name : String
+  description : String
+  default_value : String?
+}
+pub fn ParamDef::ParamDef(name~ : String, description~ : String, default_value? : String) -> Self
+
+pub struct ProviderRegistry {
+  // private fields
+}
+pub fn ProviderRegistry::ProviderRegistry(providers? : Array[&SearchProvider]) -> Self raise SearchError
+pub fn ProviderRegistry::available_providers(Self, SearchParams) -> Array[&SearchProvider]
+pub async fn ProviderRegistry::call_tool(Self, String, String, SearchParams, ctx? : SearchContext) -> WebSearchResult raise SearchError
+pub fn ProviderRegistry::default() -> Self
+pub fn ProviderRegistry::default_search_provider(Self, SearchParams) -> &SearchProvider?
+pub fn ProviderRegistry::get_provider(Self, String) -> &SearchProvider?
+pub fn ProviderRegistry::provider_names(Self) -> Array[String]
+pub fn ProviderRegistry::providers(Self) -> Array[&SearchProvider]
+pub fn ProviderRegistry::register(Self, &SearchProvider) -> Self raise SearchError
+pub fn ProviderRegistry::unregister(Self, String) -> Bool
+
+pub(all) struct SearchContext {
+  http_post : async (String, Map[String, String], @json.Json, Int32) -> HttpResponse raise SearchError
+  timeout_ms : Int32
+  logger : @ciallo-log.Logger
+}
+pub fn SearchContext::SearchContext(http_post? : async (String, Map[String, String], @json.Json, Int32) -> HttpResponse raise SearchError, timeout_ms? : Int32, logger? : @ciallo-log.Logger) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct SearchParams {
+  // private fields
+}
+pub fn SearchParams::SearchParams(entries? : Array[(String, String)]) -> Self
+pub fn SearchParams::entries(Self) -> Array[(String, String)]
+pub fn SearchParams::from_map(Map[String, String]) -> Self
+pub fn SearchParams::from_query_map(Map[String, Array[String]]) -> Self
+pub fn SearchParams::get(Self, String) -> String?
+pub fn SearchParams::get_provider_param(Self, String, String, default_value? : String) -> String?
+pub fn SearchParams::has(Self, String) -> Bool
+pub fn SearchParams::is_empty(Self) -> Bool
+pub fn SearchParams::merge(Self, Self) -> Self
+pub fn SearchParams::set(Self, String, String) -> Unit
+
+pub(all) struct ServerConfig {
+  server_name : String
+  server_version : String
+  path : String
+  timeout_ms : Int32
+  default_params : SearchParams
+  registry : ProviderRegistry
+  logger : @ciallo-log.Logger
+  http_post : async (String, Map[String, String], @json.Json, Int32) -> HttpResponse raise SearchError
+  instructions : String?
+}
+pub fn ServerConfig::ServerConfig(server_name? : String, server_version? : String, path? : String, timeout_ms? : Int32, default_params? : SearchParams, registry? : ProviderRegistry, logger? : @ciallo-log.Logger, http_post? : async (String, Map[String, String], @json.Json, Int32) -> HttpResponse raise SearchError, instructions? : String) -> Self
+
+pub struct TencentmaasProvider {
+}
+pub fn TencentmaasProvider::TencentmaasProvider() -> Self
+pub impl SearchProvider for TencentmaasProvider
+
+pub struct VolcesProvider {
+}
+pub fn VolcesProvider::VolcesProvider() -> Self
+pub impl SearchProvider for VolcesProvider
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WebSearchResult {
+  text : String
+}
+pub fn WebSearchResult::WebSearchResult(String) -> Self
+pub fn WebSearchResult::to_call_tool_result(Self) -> @protocol.CallToolResult
+
+pub struct ZaiProvider {
+}
+pub fn ZaiProvider::ZaiProvider() -> Self
+pub impl SearchProvider for ZaiProvider
+
+// Type aliases
+pub type HttpPostFn = async (String, Map[String, String], @json.Json, Int32) -> HttpResponse raise SearchError
+
+// Traits
+pub(open) trait SearchProvider {
+  fn name(Self) -> String
+  fn tool_name(Self) -> String
+  fn description(Self) -> String
+  fn required_params(Self) -> Array[String]
+  fn optional_params(Self) -> Array[ParamDef]
+  async fn search(Self, String, SearchParams, SearchContext) -> WebSearchResult raise SearchError
+}

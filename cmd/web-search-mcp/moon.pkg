@@ -1,0 +1,19 @@
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+  "unmbt/cac",
+  "unmbt/ciallo-log" @ciallo_log,
+  "unmbt/ciallo-mcp/stdio" @mcp_stdio,
+  "unmbt/web-search-mcp" @wsm,
+}
+
+supported_targets = "-all+native+js"
+
+pkgtype(kind: "executable")
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+  link: { "js": { "format": "esm" } },
+)

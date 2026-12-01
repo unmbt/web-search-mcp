@@ -1,0 +1,50 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "unmbt/web-search-mcp/cmd/web-search-mcp"
+
+import {
+  "moonbitlang/core/debug",
+  "unmbt/cac",
+}
+
+// Values
+pub fn build_cli() -> @cac.CAC
+
+pub fn parse_cli(argv? : Array[String], env_vars? : Map[String, String]) -> CliAction raise
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CliError {
+  InvalidTransport(String)
+  InvalidPort(String)
+}
+pub impl Show for CliError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CliAction {
+  ShowText(String)
+  Run(CliOptions)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CliOptions {
+  transport : TransportMode
+  host : String
+  port : Int32
+  path : String
+  default_search : String?
+  timeout_ms : Int32
+  max_concurrency : Int32
+  max_pending : Int32
+  verbose : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TransportMode {
+  Http
+  Stdio
+}
+
+// Type aliases
+
+// Traits
